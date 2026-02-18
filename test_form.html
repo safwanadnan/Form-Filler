@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Form Filler Test</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f1f5f9;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .instructions {
+            background: #e0e7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #6366f1;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Test Form</h1>
+
+    <div class="instructions">
+        <h3>How to Test:</h3>
+        <ol>
+            <li>Load the extension in Chrome (Developer Mode).</li>
+            <li>Refresh this page.</li>
+            <li><strong>Save Data:</strong> Type values into the fields below, then click the ⚡ icon (or hover > save)
+                to save them.</li>
+            <li><strong>Auto-Fill:</strong> Refresh the page again. Click the extension icon in the toolbar and hit
+                "Fill This Page", or click the ⚡ icon on empty fields.</li>
+        </ol>
+    </div>
+
+    <form onsubmit="event.preventDefault(); alert('Submitted!');">
+        <div class="form-group">
+            <label for="firstname">First Name</label>
+            <input type="text" id="firstname" name="firstname" placeholder="Enter first name">
+        </div>
+
+        <div class="form-group">
+            <label for="lastname">Last Name</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Enter last name">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter email">
+        </div>
+
+        <div class="form-group">
+            <label for="job_role">Job Role</label>
+            <select id="job_role" name="job_role">
+                <option value="">Select a role...</option>
+                <option value="developer">Developer</option>
+                <option value="designer">Designer</option>
+                <option value="manager">Manager</option>
+            </select>
+            <p style="font-size: 12px; color: #64748b; margin-top: 4px;">*Note: Select boxes might need manual filling
+                if value doesn't match exactly.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="about">About You</label>
+            <textarea id="about" name="about" rows="4" placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <button type="submit">Submit Application</button>
+    </form>
+</body>
+
+</html>
