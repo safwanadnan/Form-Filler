@@ -1,8 +1,8 @@
 {
     "manifest_version": 3,
     "name": "Auto Form Filler",
-    "version": "1.0",
-    "description": "Automatically fills form fields based on saved responses.",
+    "version": "2.0",
+    "description": "Smart form auto-filler for job applications. Save, manage, and auto-fill form responses with profiles and intelligent field matching.",
     "permissions": [
         "storage",
         "activeTab",
@@ -13,7 +13,8 @@
         "<all_urls>"
     ],
     "action": {
-        "default_popup": "popup.html"
+        "default_popup": "popup.html",
+        "default_title": "Form Filler"
     },
     "background": {
         "service_worker": "background.js"
@@ -28,7 +29,17 @@
             ],
             "css": [
                 "styles.css"
-            ]
+            ],
+            "run_at": "document_idle"
         }
-    ]
+    ],
+    "commands": {
+        "fill-all": {
+            "suggested_key": {
+                "default": "Alt+Shift+F",
+                "mac": "Alt+Shift+F"
+            },
+            "description": "Auto-fill all form fields on the current page"
+        }
+    }
 }

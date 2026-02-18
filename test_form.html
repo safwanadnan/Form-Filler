@@ -4,110 +4,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto Form Filler Test</title>
+    <title>Auto Form Filler - Test Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: sans-serif;
-            padding: 40px;
-            max-width: 600px;
+            font-family: 'Inter', sans-serif;
+            padding: 40px 20px;
+            max-width: 700px;
             margin: 0 auto;
-            background: #f1f5f9;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border-left: 4px solid #6366f1;
+        }
+
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #4338ca;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .instructions code {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-section h2 {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #334155;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 13px;
+            color: #475569;
         }
 
         input,
         textarea,
         select {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: white;
         }
 
-        button {
-            padding: 10px 20px;
-            background: #6366f1;
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row>.form-group {
+            flex: 1;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            margin-top: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        h1 {
-            color: #1e293b;
+        button[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
         }
 
-        .instructions {
-            background: #e0e7ff;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            border-left: 4px solid #6366f1;
+        .shortcuts {
+            background: #fefce8;
+            border: 1px solid #fde68a;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-top: 24px;
+            font-size: 13px;
+        }
+
+        .shortcuts strong {
+            color: #92400e;
+        }
+
+        kbd {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 11px;
+            box-shadow: 0 1px 0 #d1d5db;
+            font-family: inherit;
         }
     </style>
 </head>
 
 <body>
-    <h1>Test Form</h1>
+    <h1>🧪 Form Filler Test Page</h1>
+    <p class="subtitle">Use this page to test the Auto Form Filler extension.</p>
 
     <div class="instructions">
-        <h3>How to Test:</h3>
+        <h3>📖 How to Test</h3>
         <ol>
-            <li>Load the extension in Chrome (Developer Mode).</li>
-            <li>Refresh this page.</li>
-            <li><strong>Save Data:</strong> Type values into the fields below, then click the ⚡ icon (or hover > save)
-                to save them.</li>
-            <li><strong>Auto-Fill:</strong> Refresh the page again. Click the extension icon in the toolbar and hit
-                "Fill This Page", or click the ⚡ icon on empty fields.</li>
+            <li>Load the extension: <code>chrome://extensions</code> → Developer Mode → Load Unpacked</li>
+            <li>Fill in values below and click the <strong>⚡ icon</strong> → <strong>"Save current value"</strong></li>
+            <li>Refresh the page and click <strong>⚡</strong> → Choose a saved value, or click <strong>"Fill This
+                    Page"</strong> via popup</li>
+            <li>Try right-clicking selected text → <strong>"Save as Form Filler response"</strong></li>
+            <li>Manage profiles, import/export data, and edit/delete values from the popup</li>
         </ol>
     </div>
 
-    <form onsubmit="event.preventDefault(); alert('Submitted!');">
-        <div class="form-group">
-            <label for="firstname">First Name</label>
-            <input type="text" id="firstname" name="firstname" placeholder="Enter first name">
+    <form onsubmit="event.preventDefault(); alert('✅ Form submitted successfully!');">
+        <div class="form-section">
+            <h2>👤 Personal Information</h2>
+            <div class="row">
+                <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" id="firstname" name="firstname" placeholder="John">
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" id="lastname" name="lastname" placeholder="Doe">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="lastname">Last Name</label>
-            <input type="text" id="lastname" name="lastname" placeholder="Enter last name">
+        <div class="form-section">
+            <h2>🏢 Professional Details</h2>
+            <div class="form-group">
+                <label for="company">Current Company</label>
+                <input type="text" id="company" name="company" placeholder="Acme Corp">
+            </div>
+            <div class="form-group">
+                <label for="job_role">Desired Role</label>
+                <select id="job_role" name="job_role">
+                    <option value="">Select a role...</option>
+                    <option value="frontend-developer">Frontend Developer</option>
+                    <option value="backend-developer">Backend Developer</option>
+                    <option value="fullstack-developer">Full Stack Developer</option>
+                    <option value="designer">Designer</option>
+                    <option value="product-manager">Product Manager</option>
+                    <option value="devops">DevOps Engineer</option>
+                </select>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label for="experience">Years of Experience</label>
+                    <input type="text" id="experience" name="experience" placeholder="5">
+                </div>
+                <div class="form-group">
+                    <label for="salary">Expected Salary</label>
+                    <input type="text" id="salary" name="salary" placeholder="$120,000">
+                </div>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter email">
+        <div class="form-section">
+            <h2>🔗 Links</h2>
+            <div class="form-group">
+                <label for="linkedin">LinkedIn Profile</label>
+                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/...">
+            </div>
+            <div class="form-group">
+                <label for="github">GitHub Profile</label>
+                <input type="url" id="github" name="github" placeholder="https://github.com/...">
+            </div>
+            <div class="form-group">
+                <label for="website">Personal Website / Portfolio</label>
+                <input type="url" id="website" name="website" placeholder="https://...">
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="job_role">Job Role</label>
-            <select id="job_role" name="job_role">
-                <option value="">Select a role...</option>
-                <option value="developer">Developer</option>
-                <option value="designer">Designer</option>
-                <option value="manager">Manager</option>
-            </select>
-            <p style="font-size: 12px; color: #64748b; margin-top: 4px;">*Note: Select boxes might need manual filling
-                if value doesn't match exactly.</p>
-        </div>
-
-        <div class="form-group">
-            <label for="about">About You</label>
-            <textarea id="about" name="about" rows="4" placeholder="Tell us about yourself..."></textarea>
+        <div class="form-section">
+            <h2>📝 Long-form Responses</h2>
+            <div class="form-group">
+                <label for="about">Tell us about yourself</label>
+                <textarea id="about" name="about" rows="4"
+                    placeholder="Share a brief summary of your background and experience..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="cover_letter">Cover Letter / Why this role?</label>
+                <textarea id="cover_letter" name="cover_letter" rows="5"
+                    placeholder="Explain why you're interested in this position..."></textarea>
+            </div>
         </div>
 
         <button type="submit">Submit Application</button>
     </form>
+
+    <div class="shortcuts">
+        <strong>⌨️ Keyboard Shortcut:</strong> Press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> to auto-fill all
+        fields on any page.
+    </div>
 </body>
 
 </html>
